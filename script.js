@@ -1,6 +1,6 @@
 // --- Global State ---
 let activeKeys = [
-    { id: 1, key: "ABCD-1234-EFGH", usesLeft: 5, expiresAt: Date.now() + (24 * 60 * 60 * 1000) } // Sample key
+    { id: 1, key: "ABCD-1234-EFGH", usesLeft: 5, expiresAt: Date.now() + (24 * 60 * 60 * 1000) }
 ];
 let globalRedirectUrl = "";
 
@@ -25,7 +25,6 @@ function closeModal(modalId) {
     setTimeout(() => modal.classList.add('hidden'), 300);
 }
 
-// Close modals when clicking outside
 document.querySelectorAll('.modal-backdrop').forEach(modal => {
     modal.addEventListener('click', (e) => { 
         if (e.target === modal) closeModal(modal.id); 
@@ -42,18 +41,14 @@ function validateUserKey() {
     const keyData = activeKeys.find(k => k.key === input && k.expiresAt > Date.now() && k.usesLeft > 0);
 
     if (keyData) {
-        // Deduct usage
         keyData.usesLeft -= 1;
         errorMsg.classList.add('hidden');
         document.getElementById('userKeyInput').value = '';
-        renderAdminTable(); // Update admin table instantly
+        renderAdminTable();
 
-        // Check for Redirect
         if (globalRedirectUrl && globalRedirectUrl.trim() !== "") {
-            // Force redirect
             window.location.href = globalRedirectUrl.trim();
         } else {
-            // Fallback if no URL is set
             alert(`Access Granted! You have ${keyData.usesLeft} uses remaining on this key.`);
         }
     } else {
@@ -124,7 +119,6 @@ function renderAdminTable() {
     const noMsg = document.getElementById('noKeysMsg');
     tbody.innerHTML = '';
 
-    // Filter out expired keys
     activeKeys = activeKeys.filter(k => k.expiresAt > Date.now());
 
     if(activeKeys.length === 0) {
