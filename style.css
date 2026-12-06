@@ -1,0 +1,24 @@
+/* General Typography */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Modal Backdrop Blur */
+.modal-backdrop {
+    background-color: rgba(107, 114, 128, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+/* Hide Scrollbars in Modals */
+.modal-content::-webkit-scrollbar {
+    display: none;
+}
+.modal-content {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Class to hide the NMC provider from the grid */
+.hidden-provider {
+    display: none !important;
+}
